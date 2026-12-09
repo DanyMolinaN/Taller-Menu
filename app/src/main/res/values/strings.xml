@@ -1,3 +1,15 @@
 <resources>
     <string name="app_name">MiMenu</string>
+    <string name="app_titulo">Mi Aplicación</string>
+    <string name="menu_perfil">Perfil</string>
+    <string name="menu_alerta">Alerta</string>
+    <string name="menu_cita">Agendar cita</string>
+    <string name="menu_acerca">Acerca de</string>
+    <string name="menu_salir">Cerrar sesión</string>
+    <string name="mas_opciones">Más opciones</string>
+    <string name="reprogramar">Reprogramar</string>
+    <string name="compartir">Compartir</string>
+    <string name="cancelar_cita">Cancelar cita</string>
+    <string name="eliminar">Eliminar</string>
+    <string name="seleccionadas">%d seleccionada(s)</string>
 </resources>

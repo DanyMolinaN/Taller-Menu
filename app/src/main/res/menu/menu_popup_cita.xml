@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/pop_reprogramar" android:title="@string/reprogramar" />
+    <item android:id="@+id/pop_compartir" android:title="@string/compartir" />
+    <item android:id="@+id/pop_cancelar" android:title="@string/cancelar_cita" />
+</menu>
