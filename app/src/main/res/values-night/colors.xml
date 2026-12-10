@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paleta Material 3 (Oscuro) -->
+    <color name="md_theme_primary">#80D5CC</color>
+    <color name="md_theme_onPrimary">#003733</color>
+    <color name="md_theme_primaryContainer">#00504A</color>
+    <color name="md_theme_onPrimaryContainer">#BCECE6</color>
+
+    <color name="md_theme_secondary">#B1CCC8</color>
+    <color name="md_theme_onSecondary">#1C3532</color>
+    <color name="md_theme_secondaryContainer">#334B48</color>
+    <color name="md_theme_onSecondaryContainer">#CCE8E4</color>
+
+    <color name="md_theme_background">#101414</color>
+    <color name="md_theme_surface">#101414</color>
+    <color name="md_theme_onSurface">#E0E3E2</color>
+    <color name="md_theme_onSurfaceVariant">#BFC9C6</color>
+    <color name="md_theme_surfaceContainerLowest">#0B0F0E</color>
+    <color name="md_theme_surfaceContainerLow">#181D1C</color>
+    <color name="md_theme_surfaceContainer">#1C2120</color>
+    <color name="md_theme_outlineVariant">#3F4947</color>
+
+    <!-- Estados de cita -->
+    <color name="estado_confirmada_bg">#123B2D</color>
+    <color name="estado_confirmada_fg">#8ADAB9</color>
+    <color name="estado_pendiente_bg">#3D2B07</color>
+    <color name="estado_pendiente_fg">#F3C96B</color>
+</resources>

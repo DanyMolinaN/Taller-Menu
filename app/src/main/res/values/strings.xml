@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">MiMenu</string>
     <string name="app_titulo">Mi Aplicación</string>
+    <string name="subtitulo_app">Gestión de citas</string>
     <string name="menu_perfil">Perfil</string>
     <string name="menu_alerta">Alerta</string>
     <string name="menu_cita">Agendar cita</string>
@@ -12,10 +13,11 @@
     <string name="cancelar_cita">Cancelar cita</string>
     <string name="eliminar">Eliminar</string>
     <string name="seleccionadas">%d seleccionada(s)</string>
+    <string name="volver">Volver</string>
 
     <!-- Login -->
     <string name="login_titulo">Bienvenido</string>
-    <string name="login_subtitulo">Ingresa tu usuario para continuar</string>
+    <string name="login_subtitulo">Ingresa tu usuario para gestionar tus citas</string>
     <string name="usuario">Usuario</string>
     <string name="iniciar_sesion">Iniciar sesión</string>
     <string name="error_usuario">Escribe tu usuario</string>
@@ -23,6 +25,12 @@
     <string name="bienvenida">¡Bienvenido, %1$s!</string>
 
     <!-- Citas -->
+    <string name="proximas_citas">Citas programadas</string>
+    <string name="sin_citas">No hay citas programadas</string>
+    <plurals name="resumen_citas">
+        <item quantity="one">%d cita programada</item>
+        <item quantity="other">%d citas programadas</item>
+    </plurals>
     <string name="estado_confirmada">Confirmada</string>
     <string name="estado_pendiente">Pendiente</string>
     <string name="confirmar">Confirmar cita</string>
@@ -30,4 +38,28 @@
     <string name="seleccionar_varias">Seleccionar varias</string>
     <string name="cambiar_usuario">Cambiar usuario</string>
 
+    <!-- Agendar cita -->
+    <string name="agendar_cita_titulo">Agendar cita</string>
+    <string name="agendar_cita_subtitulo">Completa los datos para registrar una nueva cita en tu agenda.</string>
+    <string name="motivo_cita">Motivo o nombre de la cita</string>
+    <string name="especialidad_cita">Especialidad o tipo de atención</string>
+    <string name="fecha_cita">Fecha de la cita</string>
+    <string name="hora_cita">Hora de la cita</string>
+    <string name="guardar_cita">Guardar cita</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="error_motivo">Ingresa el motivo o nombre de la cita</string>
+    <string name="error_especialidad">Selecciona o escribe la especialidad</string>
+    <string name="error_fecha">Selecciona la fecha de la cita</string>
+    <string name="error_hora">Selecciona la hora de la cita</string>
+    <string name="cita_agendada_confirmacion">Cita agregada: %1$s</string>
+
+    <string-array name="especialidades_sugeridas">
+        <item>Medicina general</item>
+        <item>Odontología</item>
+        <item>Cardiología</item>
+        <item>Laboratorio</item>
+        <item>Nutrición</item>
+        <item>Pediatría</item>
+        <item>Vacunación</item>
+    </string-array>
 </resources>

@@ -9,6 +9,7 @@ import android.view.View
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.view.ActionMode
 import androidx.appcompat.widget.PopupMenu
@@ -16,6 +17,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 import com.google.android.material.snackbar.Snackbar
 
 class MainActivity : AppCompatActivity() {
@@ -25,8 +27,39 @@ class MainActivity : AppCompatActivity() {
     }
 
     private lateinit var adapter: CitaAdapter
+    private lateinit var recyclerCitas: RecyclerView
+    private lateinit var tvResumenCitas: TextView
     private lateinit var usuario: String
     private var actionMode: ActionMode? = null
+
+    private val agendarCitaLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == RESULT_OK) {
+            val data = result.data ?: return@registerForActivityResult
+            val motivo = data.getStringExtra(AgendarCitaActivity.EXTRA_MOTIVO).orEmpty()
+            val especialidad = data.getStringExtra(AgendarCitaActivity.EXTRA_ESPECIALIDAD).orEmpty()
+            val fecha = data.getStringExtra(AgendarCitaActivity.EXTRA_FECHA).orEmpty()
+            val hora = data.getStringExtra(AgendarCitaActivity.EXTRA_HORA).orEmpty()
+            if (motivo.isNotBlank() && fecha.isNotBlank() && hora.isNotBlank()) {
+                val nuevaCita = Cita(
+                    id = adapter.siguienteId(),
+                    titulo = motivo,
+                    fecha = "$fecha · $hora",
+                    confirmada = false,
+                    especialidad = especialidad
+                )
+                adapter.agregarAlInicio(nuevaCita)
+                recyclerCitas.scrollToPosition(0)
+                actualizarResumenCitas()
+                Snackbar.make(
+                    findViewById(R.id.main),
+                    getString(R.string.cita_agendada_confirmacion, motivo),
+                    Snackbar.LENGTH_SHORT
+                ).show()
+            }
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -57,10 +90,16 @@ class MainActivity : AppCompatActivity() {
         }
 
         // Lista de citas
-        val recycler = findViewById<RecyclerView>(R.id.recycler_citas)
-        recycler.layoutManager = GridLayoutManager(this, resources.getInteger(R.integer.columnas))
+        tvResumenCitas = findViewById(R.id.tv_resumen_citas)
+        recyclerCitas = findViewById(R.id.recycler_citas)
+        recyclerCitas.layoutManager = GridLayoutManager(this, resources.getInteger(R.integer.columnas))
         adapter = CitaAdapter(datosDemo(), ::alClickItem, ::crearMenuContextualCita, ::mostrarPopup)
-        recycler.adapter = adapter
+        recyclerCitas.adapter = adapter
+        actualizarResumenCitas()
+
+        findViewById<ExtendedFloatingActionButton>(R.id.fab_agendar).setOnClickListener {
+            abrirAgendarCita()
+        }
     }
 
     // ================= MENÚ 1 (de clase): opciones =================
@@ -72,7 +111,7 @@ class MainActivity : AppCompatActivity() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
             R.id.li_perfil -> { mostrarMensaje("${getString(R.string.menu_perfil)}: $usuario"); true }
-            R.id.li_cita -> { mostrarMensaje(getString(R.string.menu_cita)); true }
+            R.id.li_cita -> { abrirAgendarCita(); true }
             R.id.li_acerca -> { mostrarMensaje(getString(R.string.menu_acerca)); true }
             R.id.li_alerta -> { mostrarMensaje(getString(R.string.menu_alerta)); true }
             R.id.li_salir -> { cerrarSesion(); true }
@@ -88,7 +127,11 @@ class MainActivity : AppCompatActivity() {
                 when (item.itemId) {
                     R.id.pop_reprogramar -> { mostrarMensaje("Reprogramar: ${cita.titulo}"); true }
                     R.id.pop_compartir -> { compartir("${cita.titulo} - ${cita.fecha}"); true }
-                    R.id.pop_cancelar -> { adapter.eliminar(cita); true }
+                    R.id.pop_cancelar -> {
+                        adapter.eliminar(cita)
+                        actualizarResumenCitas()
+                        true
+                    }
                     else -> false
                 }
             }
@@ -167,7 +210,12 @@ class MainActivity : AppCompatActivity() {
         override fun onActionItemClicked(mode: ActionMode, item: MenuItem): Boolean {
             return when (item.itemId) {
                 R.id.ctx_compartir -> { compartir(adapter.textoSeleccionadas()); mode.finish(); true }
-                R.id.ctx_eliminar -> { adapter.eliminarSeleccionadas(); mode.finish(); true }
+                R.id.ctx_eliminar -> {
+                    adapter.eliminarSeleccionadas()
+                    actualizarResumenCitas()
+                    mode.finish()
+                    true
+                }
                 else -> false
             }
         }
@@ -179,6 +227,19 @@ class MainActivity : AppCompatActivity() {
     }
 
     // ================= utilidades =================
+    private fun abrirAgendarCita() {
+        agendarCitaLauncher.launch(Intent(this, AgendarCitaActivity::class.java))
+    }
+
+    private fun actualizarResumenCitas() {
+        val total = adapter.itemCount
+        tvResumenCitas.text = if (total == 0) {
+            getString(R.string.sin_citas)
+        } else {
+            resources.getQuantityString(R.plurals.resumen_citas, total, total)
+        }
+    }
+
     private fun cerrarSesion() {
         startActivity(Intent(this, LoginActivity::class.java))
         finish()
@@ -197,11 +258,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun datosDemo() = mutableListOf(
-        Cita(1, "Control general", "Lun 14 dic · 09:00", confirmada = true),
-        Cita(2, "Odontología", "Mar 15 dic · 11:30"),
-        Cita(3, "Examen de laboratorio", "Mié 16 dic · 08:00"),
-        Cita(4, "Cardiología", "Jue 17 dic · 15:00", confirmada = true),
-        Cita(5, "Vacunación", "Vie 18 dic · 10:15"),
-        Cita(6, "Nutrición", "Sáb 19 dic · 09:45")
+        Cita(1, "Control general", "Lun 14 dic · 09:00", confirmada = true, especialidad = "Medicina general"),
+        Cita(2, "Limpieza dental", "Mar 15 dic · 11:30", especialidad = "Odontología"),
+        Cita(3, "Examen de laboratorio", "Mié 16 dic · 08:00", especialidad = "Laboratorio"),
+        Cita(4, "Evaluación cardiovascular", "Jue 17 dic · 15:00", confirmada = true, especialidad = "Cardiología"),
+        Cita(5, "Aplicación de vacuna", "Vie 18 dic · 10:15", especialidad = "Vacunación"),
+        Cita(6, "Plan nutricional", "Sáb 19 dic · 09:45", especialidad = "Nutrición")
     )
 }

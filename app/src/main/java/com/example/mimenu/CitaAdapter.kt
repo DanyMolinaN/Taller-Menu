@@ -1,14 +1,15 @@
 package com.example.mimenu
 
+import android.view.ContextMenu
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageButton
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.color.MaterialColors
-import android.view.ContextMenu
 
 class CitaAdapter(
     private val citas: MutableList<Cita>,
@@ -21,6 +22,9 @@ class CitaAdapter(
 
     class CitaViewHolder(vista: View) : RecyclerView.ViewHolder(vista) {
         val card: MaterialCardView = vista.findViewById(R.id.card)
+        val badgeEstado: MaterialCardView = vista.findViewById(R.id.badge_estado)
+        val estado: TextView = vista.findViewById(R.id.tv_estado)
+        val especialidad: TextView = vista.findViewById(R.id.tv_especialidad)
         val titulo: TextView = vista.findViewById(R.id.tv_titulo)
         val fecha: TextView = vista.findViewById(R.id.tv_fecha)
         val mas: ImageButton = vista.findViewById(R.id.btn_mas)
@@ -34,16 +38,42 @@ class CitaAdapter(
 
     override fun onBindViewHolder(holder: CitaViewHolder, position: Int) {
         val cita = citas[position]
+        val context = holder.itemView.context
+
         holder.titulo.text = cita.titulo
-        val estado = holder.itemView.context.getString(
+        holder.fecha.text = cita.fecha
+
+        if (cita.especialidad.isBlank()) {
+            holder.especialidad.visibility = View.GONE
+        } else {
+            holder.especialidad.visibility = View.VISIBLE
+            holder.especialidad.text = cita.especialidad
+        }
+
+        holder.estado.setText(
             if (cita.confirmada) R.string.estado_confirmada else R.string.estado_pendiente
         )
-        holder.fecha.text = "${cita.fecha} · $estado"
-        val atributo = if (cita.id in seleccionadas)
+        val bgRes = if (cita.confirmada) R.color.estado_confirmada_bg else R.color.estado_pendiente_bg
+        val fgRes = if (cita.confirmada) R.color.estado_confirmada_fg else R.color.estado_pendiente_fg
+        holder.badgeEstado.setCardBackgroundColor(ContextCompat.getColor(context, bgRes))
+        holder.estado.setTextColor(ContextCompat.getColor(context, fgRes))
+
+        val estaSeleccionada = cita.id in seleccionadas
+        val fondoAttr = if (estaSeleccionada) {
             com.google.android.material.R.attr.colorSecondaryContainer
-        else
-            com.google.android.material.R.attr.colorSurfaceContainerLow
-        holder.card.setCardBackgroundColor(MaterialColors.getColor(holder.card, atributo))
+        } else {
+            com.google.android.material.R.attr.colorSurfaceContainerLowest
+        }
+        val bordeAttr = if (estaSeleccionada) {
+            androidx.appcompat.R.attr.colorPrimary
+        } else {
+            com.google.android.material.R.attr.colorOutlineVariant
+        }
+        holder.card.setCardBackgroundColor(MaterialColors.getColor(holder.card, fondoAttr))
+        holder.card.strokeColor = MaterialColors.getColor(holder.card, bordeAttr)
+        val densidad = context.resources.displayMetrics.density
+        holder.card.strokeWidth = ((if (estaSeleccionada) 2f else 1f) * densidad).toInt()
+
         holder.card.setOnClickListener { alClick(cita) }
         holder.card.setOnCreateContextMenuListener { menu, _, _ ->
             alCrearMenuContextual(menu, cita)
@@ -52,6 +82,13 @@ class CitaAdapter(
     }
 
     override fun getItemCount() = citas.size
+
+    fun siguienteId(): Int = (citas.maxOfOrNull { it.id } ?: 0) + 1
+
+    fun agregarAlInicio(cita: Cita) {
+        citas.add(0, cita)
+        notifyItemInserted(0)
+    }
 
     fun alternar(id: Int) {
         if (!seleccionadas.add(id)) seleccionadas.remove(id)

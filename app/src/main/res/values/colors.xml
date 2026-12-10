@@ -2,4 +2,30 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Paleta Material 3 (Claro) -->
+    <color name="md_theme_primary">#0F6D66</color>
+    <color name="md_theme_onPrimary">#FFFFFF</color>
+    <color name="md_theme_primaryContainer">#BCECE6</color>
+    <color name="md_theme_onPrimaryContainer">#00201E</color>
+
+    <color name="md_theme_secondary">#4A6360</color>
+    <color name="md_theme_onSecondary">#FFFFFF</color>
+    <color name="md_theme_secondaryContainer">#CCE8E4</color>
+    <color name="md_theme_onSecondaryContainer">#06201D</color>
+
+    <color name="md_theme_background">#F6FAF9</color>
+    <color name="md_theme_surface">#F6FAF9</color>
+    <color name="md_theme_onSurface">#171D1C</color>
+    <color name="md_theme_onSurfaceVariant">#3F4947</color>
+    <color name="md_theme_surfaceContainerLowest">#FFFFFF</color>
+    <color name="md_theme_surfaceContainerLow">#F0F5F3</color>
+    <color name="md_theme_surfaceContainer">#EAF0EE</color>
+    <color name="md_theme_outlineVariant">#C4CECB</color>
+
+    <!-- Estados de cita -->
+    <color name="estado_confirmada_bg">#DFF3EC</color>
+    <color name="estado_confirmada_fg">#115E46</color>
+    <color name="estado_pendiente_bg">#FBF0D9</color>
+    <color name="estado_pendiente_fg">#825500</color>
 </resources>
