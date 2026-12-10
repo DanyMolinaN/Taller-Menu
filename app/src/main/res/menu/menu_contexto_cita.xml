@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/cm_confirmar" android:title="@string/confirmar" />
+    <item android:id="@+id/cm_pendiente" android:title="@string/marcar_pendiente" />
+    <item android:id="@+id/cm_reprogramar" android:title="@string/reprogramar" />
+    <item android:id="@+id/cm_seleccionar" android:title="@string/seleccionar_varias" />
+</menu>

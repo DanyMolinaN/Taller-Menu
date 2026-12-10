@@ -12,4 +12,22 @@
     <string name="cancelar_cita">Cancelar cita</string>
     <string name="eliminar">Eliminar</string>
     <string name="seleccionadas">%d seleccionada(s)</string>
+
+    <!-- Login -->
+    <string name="login_titulo">Bienvenido</string>
+    <string name="login_subtitulo">Ingresa tu usuario para continuar</string>
+    <string name="usuario">Usuario</string>
+    <string name="iniciar_sesion">Iniciar sesión</string>
+    <string name="error_usuario">Escribe tu usuario</string>
+    <string name="invitado">Invitado</string>
+    <string name="bienvenida">¡Bienvenido, %1$s!</string>
+
+    <!-- Citas -->
+    <string name="estado_confirmada">Confirmada</string>
+    <string name="estado_pendiente">Pendiente</string>
+    <string name="confirmar">Confirmar cita</string>
+    <string name="marcar_pendiente">Marcar como pendiente</string>
+    <string name="seleccionar_varias">Seleccionar varias</string>
+    <string name="cambiar_usuario">Cambiar usuario</string>
+
 </resources>

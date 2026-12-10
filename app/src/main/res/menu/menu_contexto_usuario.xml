@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/cu_perfil" android:title="@string/menu_perfil" />
+    <item android:id="@+id/cu_cambiar" android:title="@string/cambiar_usuario" />
+    <item android:id="@+id/cu_salir" android:title="@string/menu_salir" />
+</menu>

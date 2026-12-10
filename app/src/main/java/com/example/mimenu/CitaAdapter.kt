@@ -8,11 +8,12 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.color.MaterialColors
+import android.view.ContextMenu
 
 class CitaAdapter(
     private val citas: MutableList<Cita>,
     private val alClick: (Cita) -> Unit,
-    private val alClickLargo: (Cita) -> Unit,
+    private val alCrearMenuContextual: (ContextMenu, Cita) -> Unit,
     private val alClickMas: (View, Cita) -> Unit
 ) : RecyclerView.Adapter<CitaAdapter.CitaViewHolder>() {
 
@@ -34,16 +35,19 @@ class CitaAdapter(
     override fun onBindViewHolder(holder: CitaViewHolder, position: Int) {
         val cita = citas[position]
         holder.titulo.text = cita.titulo
-        holder.fecha.text = cita.fecha
-
+        val estado = holder.itemView.context.getString(
+            if (cita.confirmada) R.string.estado_confirmada else R.string.estado_pendiente
+        )
+        holder.fecha.text = "${cita.fecha} · $estado"
         val atributo = if (cita.id in seleccionadas)
             com.google.android.material.R.attr.colorSecondaryContainer
         else
             com.google.android.material.R.attr.colorSurfaceContainerLow
         holder.card.setCardBackgroundColor(MaterialColors.getColor(holder.card, atributo))
-
         holder.card.setOnClickListener { alClick(cita) }
-        holder.card.setOnLongClickListener { alClickLargo(cita); true }
+        holder.card.setOnCreateContextMenuListener { menu, _, _ ->
+            alCrearMenuContextual(menu, cita)
+        }
         holder.mas.setOnClickListener { alClickMas(it, cita) }
     }
 
@@ -74,8 +78,16 @@ class CitaAdapter(
     }
 
     fun eliminar(cita: Cita) {
-        citas.remove(cita)
+        citas.removeAll { it.id == cita.id }
         seleccionadas.remove(cita.id)
         notifyDataSetChanged()
+    }
+
+    fun cambiarEstado(cita: Cita, confirmada: Boolean) {
+        val i = citas.indexOfFirst { it.id == cita.id }
+        if (i >= 0) {
+            citas[i] = cita.copy(confirmada = confirmada)
+            notifyItemChanged(i)
+        }
     }
 }

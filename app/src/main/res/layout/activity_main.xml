@@ -19,6 +19,14 @@
             app:title="@string/app_titulo" />
     </com.google.android.material.appbar.AppBarLayout>
 
+    <TextView
+        android:id="@+id/tv_bienvenida"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:padding="16dp"
+        android:textAppearance="?attr/textAppearanceHeadlineSmall" />
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recycler_citas"
         android:layout_width="match_parent"
